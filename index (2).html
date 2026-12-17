@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tiny Wins</title>
+  <meta name="description" content="Plan three priorities, focus with a timer and keep habit streaks.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div><h1>Tiny Wins</h1><p id="today"></p></div>
+    <button id="theme" type="button">Light / Dark</button>
+  </header>
+  <main>
+    <section class="card">
+      <h2>Today's top 3</h2>
+      <p class="hint" id="progress"></p>
+      <ul id="tasks"></ul>
+      <form id="taskForm">
+        <input id="taskInput" maxlength="80" placeholder="Add a priority" aria-label="New priority" required>
+        <button>Add</button>
+      </form>
+    </section>
+
+    <section class="card">
+      <h2>Focus timer</h2>
+      <div id="time" role="timer">25:00</div>
+      <div class="row">
+        <button type="button" data-min="25">Focus 25</button>
+        <button type="button" data-min="5">Break 5</button>
+        <button type="button" data-min="15">Break 15</button>
+      </div>
+      <div class="row">
+        <button type="button" id="start" class="primary">Start</button>
+        <button type="button" id="reset">Reset</button>
+      </div>
+      <p class="hint" id="sessions"></p>
+    </section>
+
+    <section class="card wide">
+      <h2>Habits</h2>
+      <p class="hint">Tap today's circle when you finish a habit.</p>
+      <ul id="habits"></ul>
+      <form id="habitForm">
+        <input id="habitInput" maxlength="40" placeholder="New habit, e.g. Read 10 pages" aria-label="New habit" required>
+        <button>Add</button>
+      </form>
+    </section>
+  </main>
+  <footer>
+    <p>Your data stays in this browser. Back it up now and then.</p>
+    <div class="row">
+      <button type="button" id="export">Export backup</button>
+      <label class="button">Import backup<input type="file" id="import" accept=".json" hidden></label>
+    </div>
+  </footer>
+  <script src="app.js"></script>
+</body>
+</html>
